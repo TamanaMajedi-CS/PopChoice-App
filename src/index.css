@@ -1,0 +1,213 @@
+@import url("https://fonts.googleapis.com/css2?family=Carter+One&family=Roboto+Slab:wght@300;400;600;700&display=swap");
+
+/* ===== Design tokens ===== */
+:root{
+  --bg:#071033;
+  --card:#0a1540;
+  --text:#f2f4ff;
+  --muted:#c7cbe6;
+  --input:#0a1a53;
+  --border:#1d2a66;
+  --chip:#243368;
+  --chip-on:#3a4c8a;
+  --green:#4ee691;
+  --green-disabled:#74f0a9;
+}
+
+/* ===== Base ===== */
+*{ box-sizing:border-box; }
+html,body,#root{ height:100%; }
+
+body{
+  margin:0;
+  min-height:100%;
+  background:var(--bg);
+  color:var(--text);
+  font-family:"Roboto Slab",system-ui,Segoe UI,Arial,sans-serif;
+  overflow-y:auto;
+  overflow-x:hidden;
+}
+
+/* ===== Layout ===== */
+.shell{
+  min-height:100dvh;
+  display:flex;
+  align-items:flex-start;
+  justify-content:center;
+  padding:24px 0 40px;
+}
+
+.app{
+  width:390px;                 
+  margin:0 auto;
+  height:auto;
+}
+@media (max-width:420px){
+  .app{ width:92vw; }
+}
+
+/* ===== Brand ===== */
+.brand{
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  gap:8px;
+  margin-bottom:12px;
+}
+.logo{ width:92px; height:auto; display:block; }
+.app-title{
+  font-family:"Carter One",cursive;
+  font-size:44px;
+  font-weight:800;
+  margin:0;
+  text-shadow:0 2px rgba(0,0,0,.2);
+}
+.person-number{ font-size:48px; font-weight:800; margin-top:4px; }
+
+/* ===== Card ===== */
+.card{
+  background:var(--card);
+  border-radius:20px;
+  padding:16px;
+  box-shadow:0 20px 40px rgba(0,0,0,.4);
+
+  height:auto;                
+  display:flex;
+  flex-direction:column;
+  gap:12px;
+  overflow:visible;
+}
+
+/* ===== Form elements ===== */
+label{
+  display:block;
+  font-weight:700;
+  font-size:16px;
+  margin:12px 0 6px;
+}
+.input,.textarea{
+  width:100%;
+  background:var(--input);
+  color:var(--text);
+  border:1px solid var(--border);
+  border-radius:12px;
+  padding:12px 14px;
+  outline:none;
+}
+.input{ min-height:60px; font-size:18px; }
+.textarea{ min-height:84px; font-size:16px; resize:vertical; }
+
+/* ===== Chips ===== */
+.chip-row{ display:flex; gap:10px; margin:6px 0 10px; flex-wrap:wrap; }
+.chip{
+  background:var(--chip);
+  color:var(--text);
+  border:none;
+  border-radius:8px;
+  padding:8px 14px;
+  font-weight:700;
+  cursor:pointer;
+}
+.chip.active{ background:var(--chip-on); }
+
+/* ===== CTA ===== */
+.cta{
+  width:100%;
+  background:var(--green);
+  color:#072512;
+  border:none;
+  border-radius:18px;
+  padding:18px;
+  font-weight:800;
+  font-size:24px;
+  cursor:pointer;
+  margin-top:8px;
+}
+.cta:disabled{ background:var(--green-disabled); cursor:not-allowed; }
+
+
+.card .cta{ margin-top:auto; }
+
+
+/* Movie title */
+.result-title{
+  font-family: "Roboto Slab", system-ui, Segoe UI, Arial, sans-serif;
+  font-weight: 700;        
+  font-style: normal;      
+  font-size: 30px;
+  line-height: 100%;       
+  letter-spacing: 0;       
+  text-align: center;
+  margin: 0 0 12px;
+}
+
+.poster{
+  width: 86%;           
+  max-width: 300px;     
+  aspect-ratio: 2 / 3;
+  height: auto;
+  max-height: 360px;    
+  object-fit: cover;
+  margin: 0 auto 10px;
+  border-radius: 12px;
+  box-shadow: 0 10px 28px rgba(0,0,0,.4);
+}
+
+
+@media (max-width: 380px){
+  .poster{
+    max-width: 280px;   
+    max-height: 320px;
+  }
+}
+
+
+/* extra guarantee on result screen */
+.app[data-step="result"] .poster{
+  align-self:center;
+  margin:0 0 14px;
+}
+
+/* Movie description */
+.result-desc{
+  font-family: "Roboto Slab", system-ui, Segoe UI, Arial, sans-serif;
+  font-weight: 300;            /* lighter */
+  font-style: normal;
+  font-size: 18px;
+  line-height: 100%;
+  letter-spacing: 0;
+  color: var(--muted);
+  margin: 0;
+  font-synthesis-weight: none;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 6;
+  line-clamp: 6;
+  overflow: hidden;
+}
+
+
+
+/* ===== Start step ===== */
+.app[data-step="start"] .card{
+  background:transparent;
+  box-shadow:none;
+  border-radius:0;
+  padding:0;
+  overflow:visible;
+  gap:16px;
+}
+.app[data-step="start"] .logo{ width:120px; }
+.app[data-step="start"] .app-title{ font-size:56px; line-height:1; margin:8px 0 16px; }
+.app[data-step="start"] .cta{ margin-top:12px; }
+
+/* ===== Result step card look ===== */
+.app[data-step="result"] .card{
+  background:var(--card);
+  border-radius:20px;
+  padding:16px;
+  box-shadow:0 20px 40px rgba(0,0,0,.4);
+}
+.app[data-step="result"] .cta{ margin-top:auto; }
