@@ -6,7 +6,7 @@ We implemented the required 3 questions and added one optional “fun” questio
 
 ✨ Features
 
-Start → Questions → Result
+Start - Questions - Result
 
 OpenAI embeddings (via Cloudflare Worker) + Supabase vector search
 
